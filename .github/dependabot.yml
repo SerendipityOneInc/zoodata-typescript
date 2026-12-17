@@ -5,6 +5,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # changesets/action v2 requires @changesets/cli v3 and renames its inputs;
+      # this repo is on CLI v2, so stay on v1 until the CLI is upgraded.
+      - dependency-name: changesets/action
+        update-types: ["version-update:semver-major"]
     groups:
       github-actions:
         patterns: ["*"]
